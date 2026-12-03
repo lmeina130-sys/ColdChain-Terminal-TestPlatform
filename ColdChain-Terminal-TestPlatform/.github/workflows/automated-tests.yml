@@ -1,0 +1,37 @@
+name: automated-tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e '.[test]'
+      - name: Run Pytest
+        run: pytest -q --junitxml=reports/junit.xml
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-junit-report
+          path: reports/junit.xml
+
+  c-host-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure CMake
+        run: cmake -S firmware/host_core -B firmware/host_core/build
+      - name: Build C host core
+        run: cmake --build firmware/host_core/build --parallel
+      - name: Run C tests
+        run: ctest --test-dir firmware/host_core/build --output-on-failure

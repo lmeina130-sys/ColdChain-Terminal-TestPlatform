@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+allure-results/
+allure-report/
+
+# Runtime data and secrets
+*.db
+*.sqlite
+.env
+.env.*
+!.env.example
+
+# C build outputs
+build/
+cmake-build-*/
+*.o
+*.a
+*.so
+*.exe
+
+# Keil build outputs / local IDE state
+firmware/keil_project/OBJ/
+firmware/keil_project/Objects/
+firmware/keil_project/Listings/
+firmware/keil_project/listing/
+*.axf
+*.hex
+*.crf
+*.dep
+*.uvguix*
+*.uvoptx
+*.bak
+JLinkLog.txt
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coldchain-terminal-testkit"
+version = "1.0.0"
+description = "Python-based TCP protocol simulator and automated test platform for an STM32/BC20 cold-chain terminal"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "ColdChain Test Platform Contributors"}]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8.0", "requests>=2.31"]
+report = ["allure-pytest>=2.13"]
+serial = ["pyserial>=3.5"]
+
+[project.scripts]
+coldchain-server = "coldchain_testkit.server:main"
+coldchain-sim = "coldchain_testkit.simulator:main"
+coldchain-bc20-emulator = "coldchain_testkit.bc20_emulator:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+  "unit: fast unit tests",
+  "integration: tests that start local TCP/HTTP servers",
+  "slow: longer-running tests"
+]
