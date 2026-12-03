@@ -216,8 +216,7 @@ Invoke-RestMethod -Uri http://127.0.0.1:8000/api/devices -Headers $headers
 
 ## 9. BC20
 
-`coldchain_testkit.bc20_emulator` 可模拟原固件中使用的 AT 命令响应：`AT`、`AT+CIMI`、`AT+CGATT?`、`AT+CEREG?`、`AT+QGNSSC?`、`AT+QGNSSRD="NMEA/RMC"`、`AT+QIOPEN` 和原工程采用的 inline `AT+QISEND` 形式。`QISEND` 可将帧转发到本地 TCP 接收服务，自动化用例已覆盖该链路。
-
+ AT 命令响应：`AT`、`AT+CIMI`、`AT+CGATT?`、`AT+CEREG?`、`AT+QGNSSC?`、`AT+QGNSSRD="NMEA/RMC"`、`AT+QIOPEN` 
 
 ```bash
 
